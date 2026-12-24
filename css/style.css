@@ -231,6 +231,10 @@ select {
 .on-feet a:hover span { background: var(--brand); }
 .on-feet a:focus-visible { outline: 4px solid var(--yellow); outline-offset: -4px; }
 
+/* Animated banner */
+.ad { display: flex; justify-content: center; padding: clamp(48px, 6vw, 72px) 10px; background: var(--yellow); }
+.ad iframe { flex: none; border: 0; }
+
 /* Paint your own */
 .paint {
   display: flex;

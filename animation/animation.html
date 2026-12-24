@@ -1,26 +1,53 @@
 <!DOCTYPE html>
-<!-- TEMPORARY STAND-IN. Replace with the Adobe Animate HTML5 Canvas export (animation.html + animation.js + images). -->
+<!-- Rebuilt in HTML and CSS from the images and timing in 2DAnimationGroup14.fla. This is not an Adobe Animate export. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Animated banner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vans animated banner</title>
   <style>
-    body { margin: 0; background: #111; overflow: hidden; }
-    a { position: relative; display: block; width: 300px; height: 250px; }
-    a:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
-    img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: slide 9s infinite; }
-    .logo { background: #fff; object-fit: contain; }
-    img:nth-child(2) { animation-delay: 3s; }
-    img:nth-child(3) { animation-delay: 6s; }
-    @keyframes slide { 0% { opacity: 0; } 5%, 33% { opacity: 1; } 39%, 100% { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { img { animation: none; } img:nth-child(3) { opacity: 1; } }
+    /* 267 frames at 24 frames per second = 11.125 seconds */
+    body { margin: 0; }
+    .banner { position: relative; width: 300px; height: 250px; overflow: hidden; background: #fff; }
+    .banner > * { position: absolute; }
+    .slide { animation: 11.125s linear infinite; }
+    .logo { left: 15px; top: 54px; }
+    .shop-now { left: 0; top: 0; animation-name: shop-now; }
+    .shoes { left: 0; top: 0; animation-name: shoes; }
+    .button {
+      left: 67px; top: 112px; width: 168px; height: 42px;
+      border-radius: 3px; color: #fff; background: #d71920;
+      font: bold 16px/42px "Trebuchet MS", Arial, sans-serif;
+      text-align: center; text-decoration: none; animation-name: shop-now;
+    }
+    .button:hover { background: #ab1017; }
+    .button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+    /* Slides in at frame 24, stays from 49 to 119, gone by 144 */
+    @keyframes shop-now {
+      0%, 8.989% { transform: translateX(300px); }
+      18.352%, 44.569% { transform: none; }
+      53.933%, 100% { transform: translateX(-300px); }
+    }
+    /* Slides in at frame 119, stays from 144 to 193, gone by 214 */
+    @keyframes shoes {
+      0%, 8.989% { transform: translateX(600px); }
+      18.352%, 44.569% { transform: translateX(300px); }
+      53.933%, 72.285% { transform: translateX(18.5px) scale(1.13); }
+      80.15%, 100% { transform: translateX(-304px) scale(1.13); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slide { animation: none; }
+      .shoes { display: none; }
+    }
   </style>
 </head>
 <body>
-  <a href="../index.html" target="_top" aria-label="Shop Now">
-    <img class="logo" src="images/vans-logo.png" alt="">
-    <img src="images/painted-shoes.png" alt="">
-    <img src="images/shop-now.png" alt="">
-  </a>
+  <div class="banner">
+    <img class="logo" src="images/vans-logo.png" alt="Vans">
+    <img class="slide shop-now" src="images/shop-now.png" alt="Find your pair.">
+    <img class="slide shoes" src="images/painted-shoes.png" alt="Hand-painted Vans shoes">
+    <a class="slide button" href="../index.html#shop" target="_top">SHOP NOW</a>
+  </div>
 </body>
 </html>
