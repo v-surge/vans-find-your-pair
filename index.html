@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vans: Find Your Pair</title>
+  <meta name="description" content="Pick a classic Vans style and a color. A student landing page for 2D Animation.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="Vans, back to top"><img src="images/vans-logo.png" alt=""></a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#paint">Paint Your Own</a>
+    </nav>
+    <p class="bag">Bag: <span id="bag-count">0</span></p>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>Old favorites, your&nbsp;colors</h1>
+      <p>Four classic shapes, six colors. Make a pair that looks like you.</p>
+      <a class="button" href="#shop">Shop Now</a>
+    </section>
+    <div class="checks" aria-hidden="true"></div>
+
+    <section class="shop" id="shop" data-color="black">
+      <h2>Find your pair</h2>
+
+      <form id="shoe-form">
+        <fieldset class="styles">
+          <legend>Style</legend>
+          <label><input type="radio" name="style" value="authentic"><span>Authentic</span></label>
+          <label><input type="radio" name="style" value="old-skool" checked><span>Old Skool</span></label>
+          <label><input type="radio" name="style" value="slip-on"><span>Slip-On</span></label>
+          <label><input type="radio" name="style" value="sk8-hi"><span>Sk8-Hi</span></label>
+        </fieldset>
+
+        <p class="big-name" id="big-name" aria-hidden="true">Old Skool</p>
+        <svg class="shoe" id="shoe" viewBox="30 10 560 290" role="img" aria-label="Black Old Skool" data-style="old-skool" data-color="black">
+          <defs>
+            <pattern id="checker" width="40" height="40" patternUnits="userSpaceOnUse">
+              <rect width="40" height="40" fill="#fff"/><path d="M0 0h20v20H0zM20 20h20v20H20z" fill="#111"/>
+            </pattern>
+          </defs>
+          <ellipse class="shadow" cx="310" cy="279" rx="262" ry="9"/>
+
+          <g data-for="authentic old-skool">
+            <path class="tongue" d="M222 122C228 94 236 78 250 74c16-2 28 8 38 40l10 30z"/>
+            <path class="upper" d="M72 240C64 200 68 160 76 124c4-12 18-14 28-4 32 30 88 30 132-16 8-9 24-9 34 0 48 42 100 68 160 80 70 12 110 26 116 56z"/>
+            <path class="stitch" d="M240 112c6 44 34 80 76 124M84 132c40 34 92 36 144-4"/>
+          </g>
+          <g data-for="slip-on">
+            <path class="upper" d="M72 240C64 204 68 172 78 140c4-12 18-12 28-6 44 26 108 20 154-12 14-9 32-8 48 2 40 26 76 46 122 58 70 14 110 28 116 58z"/>
+            <path class="elastic" d="M196 147c22-5 44-14 62-24l4 62c-18 6-34 6-50 0z"/>
+            <path class="stitch" d="M84 150c34 22 72 24 108 18M300 124c-4 46 14 84 44 112"/>
+          </g>
+          <g data-for="sk8-hi">
+            <path class="tongue" d="M196 46c4-18 14-26 28-24 18 2 26 20 32 50l14 40z"/>
+            <path class="upper" d="M72 240C68 180 84 112 80 50c2-12 14-16 26-12 34 10 70 8 106-4 12-4 24 2 28 16 18 70 94 116 190 134 70 12 110 26 116 56z"/>
+            <path class="stitch" d="M84 72c48 14 96 12 146-2M84 98c52 14 104 12 156-2M84 124c56 14 112 10 168-6M250 110c4 50 30 92 66 126"/>
+          </g>
+
+          <path class="stripe" data-for="old-skool sk8-hi" d="M82 206c50 6 96-2 132-26 30-20 52-18 72 4 16 18 30 34 46 52"/>
+          <path class="toe" data-for="authentic old-skool sk8-hi" d="M424 183c-14 18-18 36-16 57h138c-6-30-46-44-116-56z"/>
+          <path class="laces" data-for="authentic old-skool" d="M290 120l-30 22M318 139l-30 24M347 155l-28 26M377 168l-26 28"/>
+          <path class="laces" data-for="sk8-hi" d="M243 60l-30 8M254 87l-32 13M273 112l-32 18M299 134l-30 22M331 153l-28 25M367 168l-26 28"/>
+          <path class="sole" d="M66 234h480c10 0 14 8 13 18-2 17-12 24-28 24H86c-17 0-26-8-26-24 0-10 0-18 6-18z"/>
+          <path class="foxing" d="M62 248h496"/>
+        </svg>
+
+        <fieldset class="colors">
+          <legend>Color: <span id="color-name">Black</span></legend>
+          <label><input type="radio" name="color" value="black" data-label="Black" checked><span class="swatch black"></span><span class="sr">Black</span></label>
+          <label><input type="radio" name="color" value="red" data-label="Red"><span class="swatch red"></span><span class="sr">Red</span></label>
+          <label><input type="radio" name="color" value="navy" data-label="Navy"><span class="swatch navy"></span><span class="sr">Navy</span></label>
+          <label><input type="radio" name="color" value="green" data-label="Green"><span class="swatch green"></span><span class="sr">Green</span></label>
+          <label><input type="radio" name="color" value="white" data-label="White"><span class="swatch white"></span><span class="sr">White</span></label>
+          <label><input type="radio" name="color" value="checker" data-label="Checkerboard"><span class="swatch checker"></span><span class="sr">Checkerboard</span></label>
+        </fieldset>
+
+        <div class="size">
+          <label for="size">Size (US)</label>
+          <select id="size" name="size">
+            <option>5</option><option>6</option><option>7</option><option selected>8</option>
+            <option>9</option><option>10</option><option>11</option><option>12</option>
+          </select>
+        </div>
+
+        <button class="button" type="submit">Add to Bag</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="skate">
+      <img src="images/skateboard-photo.jpg" width="1920" height="774" loading="lazy" alt="Looking down at a black Vans Old Skool on a skateboard">
+      <h2>Off the wall, on the board</h2>
+    </section>
+
+    <section class="on-feet" aria-label="Shoes to try">
+      <a href="#shop" data-pick-style="old-skool" data-pick-color="black">
+        <img src="images/old-skool-photo.avif" width="735" height="980" loading="lazy" alt="Person in light jeans walking across a metal bridge in black Old Skools">
+        <span>Try Old Skool</span>
+      </a>
+      <a href="#shop" data-pick-style="slip-on" data-pick-color="checker">
+        <img src="images/slip-on-photo.avif" width="1470" height="981" loading="lazy" alt="Person standing on a rock in checkerboard Slip-Ons">
+        <span>Try Slip-On</span>
+      </a>
+      <a href="#shop" data-pick-style="sk8-hi" data-pick-color="black">
+        <img src="images/sk8-hi-photo.avif" width="764" height="955" loading="lazy" alt="Two feet in black Sk8-Hi shoes against a bright teal background">
+        <span>Try Sk8-Hi</span>
+      </a>
+    </section>
+
+    <section class="paint" id="paint">
+      <div class="photo">
+        <svg class="strokes" viewBox="0 0 460 340" aria-hidden="true">
+          <path class="s1" d="M30 96C120 20 210 60 150 120S60 220 190 190 420 60 430 130"/>
+          <path class="s2" d="M24 250c90-50 130 40 210 10s110-70 200-30"/>
+          <path class="s3" d="M70 312c80-30 220 20 330-16"/>
+        </svg>
+        <img src="images/painted-shoes.png" width="286" height="258" alt="A pair of lace-up Vans hand-painted with colorful cartoon characters">
+      </div>
+      <h2>Or paint your own</h2>
+      <p>Start with a white pair. Sketch your design in pencil, fill it in with fabric paint, and let each layer dry before the next one.</p>
+      <a class="button" href="#shop" data-pick-color="white">Start With White</a>
+    </section>
+  </main>
+
+  <div class="checks" aria-hidden="true"></div>
+  <footer>
+    <p>Student project for 2D Animation. Not affiliated with or endorsed by Vans. Nothing here is for sale. Skateboard photo by <a href="https://www.pexels.com/photo/photography-of-person-on-skateboard-1018482/">Messala Ciulla on Pexels</a>.</p>
+    <a class="back" href="#top">Back to Top</a>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
